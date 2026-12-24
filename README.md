@@ -1,30 +1,36 @@
 # OmniSeed Ecosystem Governance
 
-This repository checks whether the OmniSeed ecosystem still follows its own rules.
+Multi-repo platforms quietly drift into tangled monoliths unless something automated keeps every layer honest. **This repository checks whether the OmniSeed ecosystem still follows its own rules.**
 
-Company as Code means a company can run from its definition. That idea only works if the language, engine, and operating experience keep clear jobs.
+Company as Code means an organisation can run directly from its declarative definition. That only holds up when the language, engine, and operating experience keep strict, separate jobs:
 
-- [Omniform](https://github.com/mikeajijola/omniform) describes the company.
-- [OmniSeed](https://github.com/mikeajijola/omniseed) works out how to make the description true, carries out approved work, and checks what happened.
-- [OmniSeed OS](https://github.com/mikeajijola/omniseedos) is where people and other actors see and operate the running company.
+- **[Omniform](https://github.com/mikeajijola/omniform)** describes the company.
+- **[OmniSeed](https://github.com/mikeajijola/omniseed)** works out how to make the description true, carries out approved work, and checks what happened.
+- **[OmniSeed OS](https://github.com/mikeajijola/omniseedos)** (and the native Zig runtime in **[OMOS](https://github.com/mikeajijola/omos)**) is where people and other actors see and operate the running company.
 
-This repository is the shared rulebook and test bench. It is not a fourth runtime layer. None of the three products depend on it while running.
+This repository is the shared rulebook and conformance test bench across those repositories. It is not a fourth runtime layer; none of the products depend on it while running.
 
-The rulebook covers both governed loops: realisation plans change reality to match Omniform, while Company Change Proposals change canonical desired Omniform before the ordinary realisation loop runs again. `ENGINE-010` protects the exact proposal, validation, approval, evidence, and staleness boundary.
+![The Declarative Enterprise AI Stack](docs/assets/01_architecture_stack.png)
 
-## What lives here
+## Governed Loops and Architectural Maturity
 
-- `constitution/` contains human- and machine-readable principles, invariants, and ownership boundaries.
-- `conformance/` contains the runner, report schema, rules, and tests.
-- `compatibility/` records compatible package lines.
-- `providers/` defines provider-package and provider-registry data contracts, plus the non-runtime candidate contract catalogue.
-- `capabilities/` contains the governance-owned company capability reference catalogue. It is discovery/provenance material, not canonical company desired state.
-- `reports/main/latest.json` is the canonical mainline conformance evidence; candidate evidence must use a separate path.
-- `docs/` explains how to change the architecture safely.
+The rulebook covers both governed loops: **realisation plans** change reality to match Omniform, while **Company Change Proposals** change canonical desired Omniform before the ordinary realisation loop runs again. `ENGINE-010` protects the exact proposal, validation, approval, evidence, and staleness boundary.
 
-## Run it
+![Company-as-Code Progression Ladder](docs/assets/04_progression_ladder_motion.gif)
 
-Place the three product repositories beside this repository, or use the current parent workspace layout.
+## What Lives Here
+
+- `constitution/`: Human- and machine-readable principles, invariants, and ownership boundaries.
+- `conformance/`: Conformance runner, report schema, rules, and tests.
+- `compatibility/`: Records compatible package lines across ecosystem repositories.
+- `providers/`: Provider-package and provider-registry data contracts, plus the non-runtime candidate contract catalogue.
+- `capabilities/`: Governance-owned company capability reference catalogue (discovery and provenance material, not canonical company desired state).
+- `reports/main/latest.json`: Canonical mainline conformance evidence; candidate evidence must use a separate path.
+- `docs/`: Guides for changing the architecture, invariants, and provider contracts safely.
+
+## Run It
+
+Place the three product repositories beside this repository, or use the current parent workspace layout:
 
 ```sh
 npm install
@@ -40,6 +46,8 @@ npx omniseed-conformance \
   --engine ../omniseed \
   --os ../omniseedos
 ```
+
+## Canonical Freshness and Certification
 
 The command writes the mainline report under `reports/main/latest.json`. Provider membership and canonical authority refs are declared in `conformance/repositories.yaml`, including Google and Omnicede's `master` branch. CI checks out exact resolved revisions from that catalogue. `--observe-remotes` independently observes every canonical ref before and after the checks; historical local checkouts cannot establish canonical freshness. Failed resolution is `indeterminate`, and an observed head advance is `stale`.
 
